@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>OPERATION GREEK GOD — Training Ledger</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%2314181A%22/><text x=%2250%22 y=%2268%22 font-size=%2260%22 fill=%22%23FF5A1F%22 text-anchor=%22middle%22 font-family=%22Georgia%22>G</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="brand-mark">OG</span>
+      <div class="brand-text">
+        <h1>OPERATION GREEK GOD</h1>
+        <span class="brand-sub" id="phaseLabel">PHASE 1 — RECOMPOSITION</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="stat-chip">
+        <span class="stat-num" id="streakNum">0</span>
+        <span class="stat-label">day streak</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-num" id="weekNum">1</span>
+        <span class="stat-label">week</span>
+      </div>
+      <div class="stat-chip stat-chip--accent">
+        <span class="stat-num" id="daysToRace">—</span>
+        <span class="stat-label">days to Hyrox</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="today">TODAY</button>
+    <button class="tab" data-tab="week">WEEK</button>
+    <button class="tab" data-tab="nutrition">NUTRITION</button>
+    <button class="tab" data-tab="progress">PROGRESS</button>
+    <button class="tab" data-tab="log">LOG BOOK</button>
+  </nav>
+
+  <main class="content">
+
+    <!-- ============ TODAY ============ -->
+    <section class="panel active" id="panel-today">
+      <div class="today-head">
+        <div>
+          <span class="eyebrow" id="todayDateLabel">MONDAY</span>
+          <h2 id="todayFocus">Lower Body — Squat Focus</h2>
+        </div>
+        <button class="btn btn--ghost" id="changeDayBtn">Not today? Pick a day →</button>
+      </div>
+
+      <div class="today-grid">
+        <div class="workout-card">
+          <div class="card-head">
+            <h3>Today's Session</h3>
+            <span class="pill" id="sessionDuration">70–80 min</span>
+          </div>
+          <table class="exercise-table" id="exerciseTable">
+            <thead>
+              <tr><th></th><th>Exercise</th><th>Target</th><th>Logged</th><th>Rest</th></tr>
+            </thead>
+            <tbody id="exerciseBody"></tbody>
+          </table>
+          <div class="card-foot">
+            <button class="btn btn--primary" id="completeSessionBtn">Mark Session Complete</button>
+            <span class="save-hint" id="saveHint"></span>
+          </div>
+        </div>
+
+        <div class="side-col">
+          <div class="mini-card">
+            <h4>Quick Log</h4>
+            <label class="mini-label">Bodyweight (kg)</label>
+            <input type="number" step="0.1" id="quickWeight" placeholder="79.5">
+            <label class="mini-label">Sleep last night (hrs)</label>
+            <input type="number" step="0.5" id="quickSleep" placeholder="7.5">
+            <label class="mini-label">Energy (1–5)</label>
+            <div class="energy-row" id="energyRow">
+              <button data-val="1">1</button><button data-val="2">2</button><button data-val="3">3</button><button data-val="4">4</button><button data-val="5">5</button>
+            </div>
+            <button class="btn btn--secondary" id="saveQuickLog" style="margin-top:12px;">Save Daily Log</button>
+          </div>
+
+          <div class="mini-card mini-card--tip">
+            <h4>Coach Note</h4>
+            <p id="coachNote">Load the day to see today's cue.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WEEK ============ -->
+    <section class="panel" id="panel-week">
+      <div class="section-head">
+        <h2>Weekly Split</h2>
+        <span class="section-sub">Tap a day to view or log it</span>
+      </div>
+      <div class="week-strip" id="weekStrip"></div>
+
+      <div class="deload-banner" id="deloadBanner" style="display:none;">
+        <strong>DELOAD WEEK</strong> — cut volume ~40%, same weights. This is when adaptation actually happens.
+      </div>
+
+      <div class="day-detail" id="dayDetail"></div>
+    </section>
+
+    <!-- ============ NUTRITION ============ -->
+    <section class="panel" id="panel-nutrition">
+      <div class="section-head">
+        <h2>Nutrition — Phase 1</h2>
+        <span class="section-sub">Targets: 2100–2200 kcal · 175g protein · 60g fat · ~230g carbs</span>
+      </div>
+
+      <div class="macro-bar-wrap">
+        <div class="macro-summary">
+          <div class="macro-item">
+            <span class="macro-num" id="calNum">0</span>
+            <span class="macro-den">/ 2150 kcal</span>
+            <div class="bar"><div class="bar-fill" id="calBar"></div></div>
+          </div>
+          <div class="macro-item">
+            <span class="macro-num" id="proNum">0</span>
+            <span class="macro-den">/ 175g protein</span>
+            <div class="bar"><div class="bar-fill bar-fill--protein" id="proBar"></div></div>
+          </div>
+          <div class="macro-item">
+            <span class="macro-num" id="carbNum">0</span>
+            <span class="macro-den">/ 230g carbs</span>
+            <div class="bar"><div class="bar-fill bar-fill--carb" id="carbBar"></div></div>
+          </div>
+          <div class="macro-item">
+            <span class="macro-num" id="fatNum">0</span>
+            <span class="macro-den">/ 60g fat</span>
+            <div class="bar"><div class="bar-fill bar-fill--fat" id="fatBar"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="meal-grid" id="mealGrid"></div>
+
+      <div class="section-head" style="margin-top:36px;">
+        <h2>Cheat Meal Tracker</h2>
+        <span class="section-sub">One planned indulgent meal per week — ideally after your hardest session</span>
+      </div>
+      <div class="cheat-row">
+        <span id="cheatStatus">No cheat meal logged this week.</span>
+        <button class="btn btn--secondary" id="logCheatBtn">Log This Week's Cheat Meal</button>
+      </div>
+    </section>
+
+    <!-- ============ PROGRESS ============ -->
+    <section class="panel" id="panel-progress">
+      <div class="section-head">
+        <h2>Progress</h2>
+        <span class="section-sub">Judge weekly averages, not single days</span>
+      </div>
+
+      <div class="progress-grid">
+        <div class="chart-card">
+          <h3>Bodyweight (kg)</h3>
+          <canvas id="weightChart" height="180"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Sleep (hrs)</h3>
+          <canvas id="sleepChart" height="180"></canvas>
+        </div>
+      </div>
+
+      <div class="pr-card">
+        <h3>Personal Records</h3>
+        <table class="pr-table" id="prTable">
+          <thead><tr><th>Lift</th><th>Best</th><th>Date</th></tr></thead>
+          <tbody id="prBody"></tbody>
+        </table>
+      </div>
+
+      <div class="pr-card">
+        <h3>DEXA / Body Comp Checkpoints</h3>
+        <div class="checkpoint-form">
+          <input type="date" id="checkDate">
+          <input type="number" step="0.1" placeholder="Weight (kg)" id="checkWeight">
+          <input type="number" step="0.1" placeholder="Body Fat %" id="checkBF">
+          <button class="btn btn--secondary" id="addCheckpoint">Add Checkpoint</button>
+        </div>
+        <table class="pr-table" id="checkpointTable">
+          <thead><tr><th>Date</th><th>Weight</th><th>Body Fat %</th><th>Fat Mass (est.)</th></tr></thead>
+          <tbody id="checkpointBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ LOG BOOK ============ -->
+    <section class="panel" id="panel-log">
+      <div class="section-head">
+        <h2>Log Book</h2>
+        <span class="section-sub">Full history — every session, every day</span>
+      </div>
+      <div class="logbook-controls">
+        <button class="btn btn--ghost" id="exportBtn">Export Data (JSON)</button>
+        <label class="btn btn--ghost" for="importFile">Import Data</label>
+        <input type="file" id="importFile" accept=".json" style="display:none;">
+        <button class="btn btn--ghost btn--danger" id="resetBtn">Reset All Data</button>
+      </div>
+      <div id="logbookList"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>Operation Greek God · Recomposition → Hyrox Jan 2027 · Data stored locally on this device</span>
+  </footer>
+</div>
+
+<script src="plan-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
